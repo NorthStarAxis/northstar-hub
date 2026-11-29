@@ -18,6 +18,15 @@ app.get("/health", async (_req, res) => {
 });
 
 // Step 2 starts here: YOU write GET /plans (see README).
+app.get("/plans", async (_req, res) => {
+  try {
+    const result = await pool.query("SELECT * FROM plans");
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "could not load plans" });
+  }
+});
 
 const port = Number(process.env.API_PORT) || 3000;
 app.listen(port, () => console.log(`API running on http://localhost:${port}`));
