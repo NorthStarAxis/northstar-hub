@@ -1,0 +1,12 @@
+// db.ts: ONE place that connects to Postgres. Every other file imports `pool` from here.
+// A "pool" keeps a few connections open and reuses them, so each request
+// doesn't have to open a brand-new connection (which is slow).
+import pg from "pg";
+
+export const pool = new pg.Pool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});

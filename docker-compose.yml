@@ -1,0 +1,20 @@
+# Docker Compose = a list of "containers" (mini isolated computers) to start together.
+# For now we only run the database here. Your Node API runs normally on your PC
+# with `npm run dev`. We'll put the API in Docker too in Step 7.
+
+services:
+  db:
+    image: postgres:17          # official PostgreSQL image, version 17
+    restart: unless-stopped
+    environment:                # values read from the .env file in this folder
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"             # your PC's port 5432 -> container's port 5432
+    volumes:
+      - db_data:/var/lib/postgresql/data          # keeps data when the container stops
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql  # runs ONCE on first start
+
+volumes:
+  db_data:
